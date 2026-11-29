@@ -309,8 +309,8 @@ else
 
             <div class="mb-4">
                 <div class="text-secondary small mb-2">Warbonds</div>
-                <div class="item-grid" data-item-count="@Catalog.GetAllWarbonds().Count">
-                    @foreach (var warbond in Catalog.GetAllWarbonds())
+                <div class="item-grid" data-item-count="@GetRunSettingsWarbonds().Count()">
+                    @foreach (var warbond in GetRunSettingsWarbonds())
                     {
                         var isSelected = _state.SelectedWarbonds.Contains(warbond);
                         if (isSelected)
@@ -401,6 +401,8 @@ else
     private SaveSlot<RedemptionStateDefinition>? _slotToDelete;
 
     private string? GetStarterBadge(GameItem item) => _state.StarterItems.ContainsItem(item) ? "Starter" : null;
+    private IEnumerable<Warbond> GetRunSettingsWarbonds() =>
+        _state.RunCompleted ? _state.SelectedWarbonds : Catalog.GetAllWarbonds();
 
     protected override async Task OnInitializedAsync()
     {

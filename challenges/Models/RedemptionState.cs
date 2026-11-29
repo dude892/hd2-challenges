@@ -58,7 +58,7 @@ public sealed class RedemptionState
 
     public bool SetWarbondSelected(Warbond warbond, bool isSelected)
     {
-        if (warbond.AlwaysEnabled)
+        if (RunCompleted || warbond.AlwaysEnabled)
         {
             return false;
         }
