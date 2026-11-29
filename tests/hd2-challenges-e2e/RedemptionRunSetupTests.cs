@@ -77,6 +77,25 @@ public sealed class RedemptionRunSetupTests(WarpathWebAppFixture webApp) : Redem
     }
 
     [Fact]
+    public async Task RunSettingsAllowsAddingWarbond()
+    {
+        await OpenSetupAsync();
+        Warbond warbond = Catalog.GetAllWarbonds().First(candidate => !candidate.AlwaysEnabled);
+        ILocator setupCard = Page.GetByRole(AriaRole.Button, new() { Name = $"Warbond: {warbond.DisplayName}", Exact = true });
+        await setupCard.ClickAsync();
+        await BeginRunButton.ClickAsync();
+        await Modals.RunSettings.OpenAsync();
+        ILocator availableCard = Modals.RunSettings.Dialog.GetByRole(
+            AriaRole.Button, new() { Name = $"Warbond: {warbond.DisplayName}", Exact = true });
+
+        await availableCard.ClickAsync();
+
+        ILocator selectedCard = Modals.RunSettings.Dialog.Locator(".warbond-card-selected")
+            .Filter(new() { HasText = warbond.DisplayName });
+        await Expect(selectedCard).ToBeVisibleAsync();
+    }
+
+    [Fact]
     public async Task StartingNewRunReturnsToTheSetupScreen()
     {
         await StartRunAsync();
