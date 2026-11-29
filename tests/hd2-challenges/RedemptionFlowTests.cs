@@ -223,6 +223,28 @@ public sealed class RedemptionFlowTests
     }
 
     [Fact]
+    public void SelectingWarbondDuringRunAcquiresItsStarterItems()
+    {
+        (RedemptionState state, Warbond optional, GameItem optionalStarter) = CreateWarbondSelectionScenario();
+        state.RunStarted = true;
+
+        Assert.True(state.SetWarbondSelected(optional, true));
+
+        Assert.Contains(optionalStarter, state.AcquiredItems);
+    }
+
+    [Fact]
+    public void CompletedRunDoesNotAllowSelectingWarbond()
+    {
+        (RedemptionState state, Warbond optional, _) = CreateWarbondSelectionScenario();
+        state.RunCompleted = true;
+
+        Assert.False(state.SetWarbondSelected(optional, true));
+
+        Assert.DoesNotContain(optional, state.SelectedWarbonds);
+    }
+
+    [Fact]
     public void DeselectingWarbondRemovesItsStarterItems()
     {
         (RedemptionState state, Warbond optional, GameItem optionalStarter) = CreateWarbondSelectionScenario();

@@ -309,10 +309,20 @@ else
 
             <div class="mb-4">
                 <div class="text-secondary small mb-2">Warbonds</div>
-                <div class="item-grid" data-item-count="@_state.SelectedWarbonds.Count">
-                    @foreach (var warbond in _state.SelectedWarbonds)
+                <div class="item-grid" data-item-count="@GetRunSettingsWarbonds().Count()">
+                    @foreach (var warbond in GetRunSettingsWarbonds())
                     {
-                        <WarbondCard Warbond="warbond" IsSelected="true" />
+                        var isSelected = _state.SelectedWarbonds.Contains(warbond);
+                        if (isSelected)
+                        {
+                            <WarbondCard Warbond="warbond" IsSelected="true" />
+                        }
+                        else
+                        {
+                            <WarbondCard
+                                Warbond="warbond"
+                                OnClick="@(() => AddRedemptionWarbondAsync(warbond))" />
+                        }
                     }
                 </div>
             </div>
@@ -391,6 +401,8 @@ else
     private SaveSlot<RedemptionStateDefinition>? _slotToDelete;
 
     private string? GetStarterBadge(GameItem item) => _state.StarterItems.ContainsItem(item) ? "Starter" : null;
+    private IEnumerable<Warbond> GetRunSettingsWarbonds() =>
+        _state.RunCompleted ? _state.SelectedWarbonds : Catalog.GetAllWarbonds();
 
     protected override async Task OnInitializedAsync()
     {
@@ -407,6 +419,14 @@ else
             RedemptionDifficulty redemptionDifficulty = RedemptionCatalog.GetDifficulty(difficulty);
             _state = RedemptionCatalog.CreateRedemptionSetupState(redemptionDifficulty, _state.SelectedWarbonds);
             Toasts.Show($"{_state.Difficulty.DisplayName} loadout preview updated.");
+        }
+    }
+
+    private async Task AddRedemptionWarbondAsync(Warbond warbond)
+    {
+        if (_state.SetWarbondSelected(warbond, true))
+        {
+            await SaveLibrary.PersistAsync(_state);
         }
     }
 
