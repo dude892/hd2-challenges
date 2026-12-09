@@ -79,6 +79,15 @@ namespace Hd2Xaml2Svg
                     continue;
                 }
 
+                if (IsPlaceholderCanvas(canvas))
+                {
+                    if (File.Exists(svgPath))
+                        File.Delete(svgPath);
+
+                    Console.WriteLine($"[SKIP] {xamlPath}::{templateKey}: placeholder icon");
+                    continue;
+                }
+
                 double width = GetDoubleAttribute(canvas, "Width", 256);
                 double height = GetDoubleAttribute(canvas, "Height", 256);
 
@@ -101,8 +110,50 @@ namespace Hd2Xaml2Svg
             }
         }
 
+        private static bool IsPlaceholderCanvas(XElement canvas)
+        {
+            if (canvas.Attributes().Count() != 2 ||
+                (string)canvas.Attribute("Width") != "256" ||
+                (string)canvas.Attribute("Height") != "256")
+                return false;
+
+            var paths = canvas.Elements().ToArray();
+            if (paths.Length != 4)
+                return false;
+
+            var squares = new[]
+            {
+                (Data: "F1M0,0h128v128h-128z", Fill: "#FFFF00FF", Left: "0", Top: "0"),
+                (Data: "F1M128,0h128v128h-128z", Fill: "#FF000000", Left: "128", Top: "0"),
+                (Data: "F1M0,128h128v128h-128z", Fill: "#FF000000", Left: "0", Top: "128"),
+                (Data: "F1M128,128h128v128h-128z", Fill: "#FFFF00FF", Left: "128", Top: "128")
+            };
+
+            return squares.All(square => paths.Any(path =>
+                path.Name.LocalName == "Path" && !path.HasElements && path.Attributes().Count() == 7 &&
+                (string)path.Attribute("Data") == square.Data &&
+                string.Equals((string)path.Attribute("Fill"), square.Fill, StringComparison.OrdinalIgnoreCase) &&
+                string.Equals((string)path.Attribute("Stretch"), "Fill", StringComparison.OrdinalIgnoreCase) &&
+                (string)path.Attribute("Width") == "128" && (string)path.Attribute("Height") == "128" &&
+                (string)path.Attribute("Canvas.Left") == square.Left && (string)path.Attribute("Canvas.Top") == square.Top));
+        }
+
         private static string SlugifyKey(string key)
         {
+            const string iconPrefix = "DataTemplate.Icon.";
+            if (key.StartsWith(iconPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                int separator = key.LastIndexOf('.');
+                string iconName = key.Substring(separator + 1);
+                if (key.StartsWith(iconPrefix + "DifficultyType.", StringComparison.OrdinalIgnoreCase) &&
+                    iconName.StartsWith("Difficulty", StringComparison.OrdinalIgnoreCase))
+                {
+                    return iconName.Substring("Difficulty".Length);
+                }
+
+                return iconName;
+            }
+
             string s = key;
             foreach (var prefix in new[] { "Booster", "Passive", "Stratagem", "Difficulty" })
             {

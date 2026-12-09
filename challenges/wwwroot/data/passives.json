@@ -3,174 +3,174 @@
     "displayName": "Acclimated",
     "warbond": "killzone",
     "id": "acclimated",
-    "svg": "Elementalresistance.svg"
+    "svg": "ArmorElementalResistance.svg"
   },
   {
     "displayName": "Adreno-Defibrillator",
     "warbond": "controlGroup",
     "id": "adrenodefibrillator",
-    "svg": "Constitution.svg"
+    "svg": "ArmorConstitution.svg"
   },
   {
     "displayName": "Advanced Filtration",
     "warbond": "chemicalAgents",
     "id": "advancedfiltration",
-    "svg": "Gas.svg"
+    "svg": "ArmorGasResistance.svg"
   },
   {
     "displayName": "Ballistic Padding",
     "warbond": "forceOfLaw",
     "id": "ballisticpadding",
-    "svg": "Kevlar.svg"
+    "svg": "ArmorKevlar.svg"
   },
   {
     "displayName": "Concussive Padding",
     "warbond": "entrenchedDivision",
     "id": "concussivepadding",
-    "svg": "TrenchLight.svg"
+    "svg": "ArmorTrenchLight.svg"
   },
   {
     "displayName": "Democracy Protects",
     "warbond": "none",
     "id": "democracyprotects",
-    "svg": "Democracy.svg"
+    "svg": "ArmorHero.svg"
   },
   {
     "displayName": "Desert Stormer",
     "warbond": "dustDevils",
     "id": "desertstormer",
-    "svg": "Dustdevils.svg"
+    "svg": "ArmorDustDevil.svg"
   },
   {
     "displayName": "Electrical Conduit",
     "warbond": "cuttingEdge",
     "id": "electricalconduit",
-    "svg": "Electrical.svg"
+    "svg": "ArmorExperimental.svg"
   },
   {
     "displayName": "Engineering Kit",
     "warbond": "helldiversMobilize",
     "id": "engineeringkit",
-    "svg": "Engineeringkit.svg"
+    "svg": "ArmorCombatEngineer.svg"
   },
   {
     "displayName": "Extra Padding",
     "warbond": "none",
     "id": "extrapadding",
-    "svg": "Standard.svg"
+    "svg": "ArmorBase.svg"
   },
   {
     "displayName": "Feet First",
     "warbond": "haloODST",
     "id": "feetfirst",
-    "svg": "Bodynacho.svg"
+    "svg": "ArmorNacho.svg"
   },
   {
     "displayName": "Fortified",
     "warbond": "democraticDetonation",
     "id": "fortified",
-    "svg": "Fortified.svg"
+    "svg": "ArmorFireSupport.svg"
   },
   {
     "displayName": "Gunslinger",
     "warbond": "borderlineJustice",
     "id": "gunslinger",
-    "svg": "Quickshot.svg"
+    "svg": "ArmorQuickShot.svg"
   },
   {
     "displayName": "Inflammable",
     "warbond": "freedomsFlame",
     "id": "inflammable",
-    "svg": "Elementalresistance.svg"
+    "svg": "ArmorElementalResistance.svg"
   },
   {
     "displayName": "Integrated Explosives",
     "warbond": "servantsOfFreedom",
     "id": "integratedexplosives",
-    "svg": "Postmortem.svg"
+    "svg": "ArmorPostmortemExplosion.svg"
   },
   {
     "displayName": "Kinetic Displacement Mitigation",
     "warbond": "none",
     "id": "kineticdisplacementmitigation",
-    "svg": "Driver.svg"
+    "svg": "ArmorDriver.svg"
   },
   {
     "displayName": "Med-Kit",
     "warbond": "helldiversMobilize",
     "id": "medkit",
-    "svg": "Medkit.svg"
+    "svg": "ArmorCombatMedic.svg"
   },
   {
     "displayName": "Oxygenator",
     "warbond": "exoExperts",
     "id": "oxygenator",
-    "svg": "Mechpilots.svg"
+    "svg": "ArmorMech.svg"
   },
   {
     "displayName": "Peak Physique",
     "warbond": "viperCommandos",
     "id": "peakphysique",
-    "svg": "Peakbody.svg"
+    "svg": "ArmorPeakPhysique.svg"
   },
   {
     "displayName": "Reduced Signature",
     "warbond": "redactedRegiment",
     "id": "reducedsignature",
-    "svg": "Stealth.svg"
+    "svg": "ArmorSpecOps.svg"
   },
   {
     "displayName": "Reinforced Epaulettes",
     "warbond": "mastersOfCeremony",
     "id": "reinforcedepaulettes",
-    "svg": "Stronglimbs.svg"
+    "svg": "ArmorStrongLimbs.svg"
   },
   {
     "displayName": "Rock Solid",
     "warbond": "pythonCommandos",
     "id": "rocksolid",
-    "svg": "Jungle.svg"
+    "svg": "ArmorJungle.svg"
   },
   {
     "displayName": "Scout",
     "warbond": "helldiversMobilize",
     "id": "scout",
-    "svg": "Scout.svg"
+    "svg": "ArmorTactician.svg"
   },
   {
     "displayName": "Servo-Assisted",
     "warbond": "steeledVeterans",
     "id": "servoassisted",
-    "svg": "Servoassisted.svg"
+    "svg": "ArmorBattleHardened.svg"
   },
   {
     "displayName": "Siege-Ready",
     "warbond": "urbanLegends",
     "id": "siegeready",
-    "svg": "Homelandadvantage.svg"
+    "svg": "ArmorHomelandAdvantage.svg"
   },
   {
     "displayName": "Supplementary Adrenaline",
     "warbond": "siegeBreakers",
     "id": "supplementaryadrenaline",
-    "svg": "Siegebreakers.svg"
+    "svg": "ArmorSiegebreakers.svg"
   },
   {
     "displayName": "True Grit",
     "warbond": "warhammer40k",
     "id": "truegrit",
-    "imageURL": "truegrit.webp"
+    "svg": "ArmorShark.svg"
   },
   {
     "displayName": "Unflinching",
     "warbond": "truthEnforcers",
     "id": "unflinching",
-    "svg": "Reducedpainflinch.svg"
+    "svg": "ArmorReducedPainFlinch.svg"
   },
   {
     "displayName": "Stationary Shroud",
     "warbond": "scopeOfAuthority",
     "id": "stationaryShroud",
-    "svg": "stationaryshroud.svg"
+    "svg": "ArmorSniper.svg"
   }
 ]

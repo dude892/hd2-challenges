@@ -1,4 +1,5 @@
 using System.IO;
+using System.Text.Json;
 using System.Xml.Linq;
 using Xunit;
 
@@ -6,6 +7,117 @@ namespace Hd2Xaml2Svg.Tests;
 
 public sealed class XamlToSvgConverterTests
 {
+    private const string PlaceholderCanvas = """
+        <Canvas Width="256" Height="256">
+          <Path Fill="#FFFF00FF" Data="F1M0,0h128v128h-128z" Stretch="Fill" Height="128" Width="128" Canvas.Left="0" Canvas.Top="0" />
+          <Path Fill="#FF000000" Data="F1M128,0h128v128h-128z" Stretch="Fill" Height="128" Width="128" Canvas.Left="128" Canvas.Top="0" />
+          <Path Fill="#FF000000" Data="F1M0,128h128v128h-128z" Stretch="Fill" Height="128" Width="128" Canvas.Left="0" Canvas.Top="128" />
+          <Path Fill="#FFFF00FF" Data="F1M128,128h128v128h-128z" Stretch="Fill" Height="128" Width="128" Canvas.Left="128" Canvas.Top="128" />
+        </Canvas>
+        """;
+
+    private static string WriteCanvasInput(TemporaryDirectory directory, string canvas)
+    {
+        return directory.WriteInput("passive_icons.xaml", $"""
+            <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+              <DataTemplate x:Key="PassiveSample"><Viewbox>{canvas}</Viewbox></DataTemplate>
+            </ResourceDictionary>
+            """);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ExcludesPlaceholderIconsAndRemovesStaleExports(bool createStaleFile)
+    {
+        using TemporaryDirectory directory = new();
+        string inputPath = WriteCanvasInput(directory, PlaceholderCanvas);
+        string outputPath = Path.Combine(directory.Path, "passive", "Sample.svg");
+        if (createStaleFile)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
+            File.WriteAllText(outputPath, "stale");
+        }
+
+        XamlToSvgConverter.ProcessXamlFile(inputPath, directory.Path);
+
+        Assert.False(File.Exists(outputPath));
+    }
+
+    [Theory]
+    [InlineData("color")]
+    [InlineData("position")]
+    [InlineData("extra-shape")]
+    public void ExportsIconsThatOnlyResembleThePlaceholder(string difference)
+    {
+        using TemporaryDirectory directory = new();
+        string canvas = difference switch
+        {
+            "color" => PlaceholderCanvas.Replace("#FFFF00FF", "#FFFF0000"),
+            "position" => PlaceholderCanvas.Replace("Canvas.Left=\"128\"", "Canvas.Left=\"127\""),
+            "extra-shape" => PlaceholderCanvas.Replace("</Canvas>", "<Rectangle Width=\"1\" Height=\"1\" /></Canvas>"),
+            _ => throw new ArgumentOutOfRangeException(nameof(difference))
+        };
+        string inputPath = WriteCanvasInput(directory, canvas);
+
+        XamlToSvgConverter.ProcessXamlFile(inputPath, directory.Path);
+
+        Assert.True(File.Exists(Path.Combine(directory.Path, "passive", "Sample.svg")));
+    }
+
+    [Theory]
+    [InlineData("booster_icons.xaml", "DataTemplate.Icon.Booster.MuscleEnhancement", "booster", "MuscleEnhancement")]
+    [InlineData("passive_icons.xaml", "DataTemplate.Icon.HelldiverCustomizationPassiveBonus.ArmorBase", "passive", "ArmorBase")]
+    [InlineData("stratagem_icons.xaml", "DataTemplate.Icon.StratagemType.OrbitalShell", "stratagem", "OrbitalShell")]
+    [InlineData("difficulty_icons.xaml", "DataTemplate.Icon.DifficultyType.Difficulty10", "difficulty", "10")]
+    [InlineData("difficulty_icons.xaml", "Difficulty1", "difficulty", "1")]
+    public void ConvertsTemplateKeysToExpectedAssetNames(string fileName, string key, string folder, string name)
+    {
+        using TemporaryDirectory temporaryDirectory = new();
+        string inputPath = temporaryDirectory.WriteInput(fileName, $"""
+            <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+              <DataTemplate x:Key="{key}"><Viewbox><Canvas><Rectangle Width="1" Height="1" /></Canvas></Viewbox></DataTemplate>
+            </ResourceDictionary>
+            """);
+
+        XamlToSvgConverter.ProcessXamlFile(inputPath, temporaryDirectory.Path);
+
+        Assert.True(File.Exists(Path.Combine(temporaryDirectory.Path, folder, name + ".svg")));
+    }
+
+    [Fact]
+    public void GeneratedAndHandAuthoredAssetsCoverCatalogSvgReferences()
+    {
+        DirectoryInfo? root = new(AppContext.BaseDirectory);
+        while (root != null && !File.Exists(Path.Combine(root.FullName, "hd2-challenges.slnx")))
+            root = root.Parent;
+        Assert.NotNull(root);
+
+        string appRoot = Path.Combine(root.FullName, "challenges");
+        using TemporaryDirectory temporaryDirectory = new();
+        foreach (string kind in new[] { "booster", "passive", "stratagem" })
+        {
+            XamlToSvgConverter.ProcessXamlFile(Path.Combine(appRoot, "imports", "xaml", kind + "_icons.xaml"), temporaryDirectory.Path);
+            string authoredDirectory = Path.Combine(appRoot, "wwwroot", "svgs", kind);
+            HashSet<string> assetNames = Directory.EnumerateFiles(Path.Combine(temporaryDirectory.Path, kind), "*.svg")
+                .Concat(Directory.Exists(authoredDirectory) ? Directory.EnumerateFiles(authoredDirectory, "*.svg") : [])
+                .Select(Path.GetFileName)
+                .OfType<string>()
+                .ToHashSet(StringComparer.Ordinal);
+            using JsonDocument catalog = JsonDocument.Parse(File.ReadAllText(Path.Combine(appRoot, "wwwroot", "data", kind + "s.json")));
+            foreach (JsonElement item in catalog.RootElement.EnumerateArray())
+            {
+                if (!item.TryGetProperty("svg", out JsonElement svg))
+                    continue;
+
+                string fileName = svg.GetString()!;
+                Assert.True(assetNames.Contains(fileName), $"Missing {kind} SVG: {fileName}");
+            }
+        }
+    }
+
     [Fact]
     public void ConvertsSupportedCanvasShapesAndPreservesAlphaAndTransforms()
     {
