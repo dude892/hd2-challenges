@@ -161,11 +161,11 @@
   },
   {
     "displayName": "BOM-30 Stone Burner",
-    "tags": ["Explosive", "Anti-Tank", "Utility Item", "Remote Detontated", "Two-Handed Carry"],
+    "tags": ["Explosive", "Anti-Tank", "Utility Item", "Remote Detonated", "Two-Handed Carry"],
     "warbond": "desertLegionnaires",
     "id": "bom30stoneburner",
     "svg": "CarryableBombSting.svg",
-    "antitank": false
+    "antitank": true
   },
   {
     "displayName": "Defoliation Tool",
