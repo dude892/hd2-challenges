@@ -236,7 +236,7 @@
     "tags": ["Weapon", "Anti-Tank", "Guided", "Anti-Shield"],
     "warbond": "desertLegionnaires",
     "id": "di2shieldpiercer",
-    "svg": "DI2ShieldPiercer.svg",
+    "svg": "PiercerRifleSting.svg",
     "antitank": true
   },
   {

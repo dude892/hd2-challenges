@@ -132,9 +132,9 @@
     "svg": "FreeGunnerFRV.svg"
   },
   {
-    "displayName": "FRV Support: Incenerator",
+    "displayName": "FRV Support: Incinerator",
     "warbond": "helldrivers",
-    "id": "frvsupportincenerator",
-    "svg": "FreeInceneratorFRV.svg"
+    "id": "frvsupportincinerator",
+    "svg": "FreeIncineratorFRV.svg"
   }
 ]
