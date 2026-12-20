@@ -29,7 +29,7 @@ else
             <button class="btn btn-outline-light" @onclick="(() => _showSaveManager = true)">Save Slots</button>
             @if (_state.RunStarted)
             {
-                <button class="btn btn-outline-light" aria-label="Open current run settings" @onclick="(() => _showRunSettings = true)">Run Settings</button>
+                <button class="btn btn-outline-light" aria-label="Open current run settings" @onclick="OpenRunSettings">Run Settings</button>
                 <button class="btn btn-outline-primary" @onclick="@(async () => await FileService.DownloadTextAsync(((SaveLibrary.Library.CurrentSlot?.Name ?? "warpath-redemption-summary") + ".txt"), _state.SummaryText))">Download Summary</button>
                 <button class="btn btn-warning" @onclick="RestartRedemptionRunAsync">Start New Run</button>
             }
@@ -300,7 +300,7 @@ else
         </MainContent>
     </Modal>
 
-    <Modal Title="Run Settings" Open="@_showRunSettings" OnClose="@(() => _showRunSettings = false)">
+    <Modal Title="Run Settings" Open="@_showRunSettings" OnClose="CloseRunSettings">
         <MainContent>
             <div class="mb-4">
                 <div class="text-secondary small">Difficulty</div>
@@ -312,8 +312,9 @@ else
                 <div class="item-grid" data-item-count="@GetRunSettingsWarbonds().Count()">
                     @foreach (var warbond in GetRunSettingsWarbonds())
                     {
-                        var isSelected = _state.SelectedWarbonds.Contains(warbond);
-                        if (isSelected)
+                        var isCommitted = _state.SelectedWarbonds.Contains(warbond);
+                        var isSelected = isCommitted || _pendingRunWarbondSelections.Contains(warbond);
+                        if (isCommitted)
                         {
                             <WarbondCard Warbond="warbond" IsSelected="true" />
                         }
@@ -321,7 +322,8 @@ else
                         {
                             <WarbondCard
                                 Warbond="warbond"
-                                OnClick="@(() => AddRedemptionWarbondAsync(warbond))" />
+                                IsSelected="isSelected"
+                                OnClick="@(() => TogglePendingRunWarbond(warbond))" />
                         }
                     }
                 </div>
@@ -341,6 +343,9 @@ else
                 </HeaderContent>
             </ItemGrid>
         </MainContent>
+        <FooterContent>
+            <button class="btn btn-primary" @onclick="SaveRunSettingsAsync" disabled="@(_pendingRunWarbondSelections.Count == 0)">Save Settings</button>
+        </FooterContent>
     </Modal>
 
     <Modal Title="Warpath: Redemption Save Slots" Open="@_showSaveManager" CssClass="save-slot-modal" OnClose="@(() => _showSaveManager = false)">
@@ -399,6 +404,7 @@ else
     private bool _showBannedItemsModal;
     private bool _showBoosterAccordion;
     private SaveSlot<RedemptionStateDefinition>? _slotToDelete;
+    private readonly HashSet<Warbond> _pendingRunWarbondSelections = [];
 
     private string? GetStarterBadge(GameItem item) => _state.StarterItems.ContainsItem(item) ? "Starter" : null;
     private IEnumerable<Warbond> GetRunSettingsWarbonds() =>
@@ -422,12 +428,42 @@ else
         }
     }
 
-    private async Task AddRedemptionWarbondAsync(Warbond warbond)
+    private void OpenRunSettings()
     {
-        if (_state.SetWarbondSelected(warbond, true))
+        _pendingRunWarbondSelections.Clear();
+        _showRunSettings = true;
+    }
+
+    private void CloseRunSettings()
+    {
+        _pendingRunWarbondSelections.Clear();
+        _showRunSettings = false;
+    }
+
+    private void TogglePendingRunWarbond(Warbond warbond)
+    {
+        if (!_state.RunCompleted && !_state.SelectedWarbonds.Contains(warbond) &&
+            !_pendingRunWarbondSelections.Add(warbond))
+        {
+            _pendingRunWarbondSelections.Remove(warbond);
+        }
+    }
+
+    private async Task SaveRunSettingsAsync()
+    {
+        bool changed = false;
+        foreach (Warbond warbond in _pendingRunWarbondSelections)
+        {
+            changed |= _state.SetWarbondSelected(warbond, true);
+        }
+
+        _pendingRunWarbondSelections.Clear();
+        if (changed)
         {
             await SaveLibrary.PersistAsync(_state);
         }
+
+        _showRunSettings = false;
     }
 
     private Task BeginRedemptionMissionCompleteAsync()
