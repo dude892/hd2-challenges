@@ -118,6 +118,36 @@ public sealed class XamlToSvgConverterTests
         }
     }
 
+    [Theory]
+    [InlineData("DataTemplate.Icon.StratagemType.CoverGrenadeLauncher")]
+    [InlineData("DataTemplate.Icon.StratagemType.FutureIcon")]
+    public void AppliesRegisteredBackgroundColorCorrectionAcrossTemplates(string templateKey)
+    {
+        using TemporaryDirectory temporaryDirectory = new();
+        string iconName = templateKey[(templateKey.LastIndexOf('.') + 1)..];
+        string inputPath = temporaryDirectory.WriteInput("stratagem_icons.xaml", $$"""
+            <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+              <DataTemplate x:Key="{{templateKey}}">
+                <Viewbox><Canvas Width="256" Height="256">
+                  <Rectangle Width="256" Height="256" Fill="#FF081901" />
+                </Canvas></Viewbox>
+              </DataTemplate>
+            </ResourceDictionary>
+            """);
+
+        XamlToSvgConverter.ProcessXamlFile(inputPath, temporaryDirectory.Path);
+
+        XDocument document = XDocument.Load(Path.Combine(
+            temporaryDirectory.Path,
+            "stratagem",
+            $"{iconName}.svg"));
+        XNamespace svg = "http://www.w3.org/2000/svg";
+        XElement rectangle = document.Root!.Element(svg + "rect")!;
+
+        Assert.Equal("#364230", rectangle.Attribute("fill")?.Value);
+    }
+
     [Fact]
     public void ConvertsSupportedCanvasShapesAndPreservesAlphaAndTransforms()
     {

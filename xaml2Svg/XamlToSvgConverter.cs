@@ -8,6 +8,16 @@ namespace Hd2Xaml2Svg
 {
     public static class XamlToSvgConverter
     {
+        private sealed record ExtractionColorCorrection(
+            string AttributeName,
+            string IncorrectValue,
+            string CorrectValue);
+
+        private static readonly ExtractionColorCorrection[] ExtractionCorrections =
+        [
+            new("Fill", "#FF081901", "#FF364230")
+        ];
+
         public static int Run(string[] args)
         {
             if (args.Length != 2)
@@ -88,6 +98,8 @@ namespace Hd2Xaml2Svg
                     continue;
                 }
 
+                ApplyExtractionCorrections(canvas);
+
                 double width = GetDoubleAttribute(canvas, "Width", 256);
                 double height = GetDoubleAttribute(canvas, "Height", 256);
 
@@ -107,6 +119,22 @@ namespace Hd2Xaml2Svg
                 File.WriteAllText(svgPath, svgContent);
 
                 Console.WriteLine($"[OK] {svgPath}");
+            }
+        }
+
+        private static void ApplyExtractionCorrections(XElement canvas)
+        {
+            foreach (XElement element in canvas.DescendantsAndSelf())
+            {
+                foreach (ExtractionColorCorrection correction in ExtractionCorrections)
+                {
+                    XAttribute attribute = element.Attribute(correction.AttributeName);
+                    if (attribute != null &&
+                        string.Equals(attribute.Value, correction.IncorrectValue, StringComparison.OrdinalIgnoreCase))
+                    {
+                        attribute.Value = correction.CorrectValue;
+                    }
+                }
             }
         }
 
