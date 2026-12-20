@@ -91,7 +91,7 @@
   },
   {
     "displayName": "Kinetic Displacement Mitigation",
-    "warbond": "none",
+    "warbond": "helldrivers",
     "id": "kineticdisplacementmitigation",
     "svg": "ArmorDriver.svg"
   },
@@ -172,5 +172,11 @@
     "warbond": "scopeOfAuthority",
     "id": "stationaryShroud",
     "svg": "ArmorSniper.svg"
+  },
+  {
+    "displayName": "Personal Shield",
+    "warbond": "desertLegionnaires",
+    "id": "personalshield",
+    "svg": "ArmorSting.svg"
   }
 ]

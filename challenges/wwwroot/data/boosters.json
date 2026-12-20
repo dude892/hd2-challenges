@@ -1,39 +1,33 @@
 [
   {
-    "displayName": "Armed Resupply Pods",
-    "warbond": "urbanLegends",
-    "id": "armedresupplypods",
-    "svg": "DefensiveAmmoPod.svg"
+    "displayName": "Vitality Enhancement",
+    "warbond": "helldiversMobilize",
+    "id": "vitalityenhancement",
+    "svg": "Vitality.svg"
   },
   {
-    "displayName": "Concealed Insertion",
-    "warbond": "redactedRegiment",
-    "id": "concealedinsertion",
-    "svg": "SmokePods.svg"
+    "displayName": "Stamina Enhancement",
+    "warbond": "helldiversMobilize",
+    "id": "staminaenhancement",
+    "svg": "Stamina.svg"
   },
   {
-    "displayName": "Dead Sprint",
-    "warbond": "truthEnforcers",
-    "id": "deadsprint",
-    "svg": "DeathMarch.svg"
+    "displayName": "Muscle Enhancement",
+    "warbond": "helldiversMobilize",
+    "id": "muscleenhancement",
+    "svg": "MuscleEnhancement.svg"
   },
   {
-    "displayName": "Experimental Infusion",
-    "warbond": "viperCommandos",
-    "id": "experimentalinfusion",
-    "svg": "CombatDrugs.svg"
+    "displayName": "UAV Recon",
+    "warbond": "helldiversMobilize",
+    "id": "uavrecon",
+    "svg": "UAVRecon.svg"
   },
   {
-    "displayName": "Expert Extraction Pilot",
-    "warbond": "democraticDetonation",
-    "id": "expertextractionpilot",
-    "svg": "FastExtraction.svg"
-  },
-  {
-    "displayName": "Firebomb Hellpods",
-    "warbond": "freedomsFlame",
-    "id": "firebombhellpods",
-    "svg": "FieryDrop.svg"
+    "displayName": "Increased Reinforcement Budget",
+    "warbond": "helldiversMobilize",
+    "id": "increasedreinforcementbudget",
+    "svg": "IncreasedReinforcementBudget.svg"
   },
   {
     "displayName": "Flexible Reinforcement Budget",
@@ -48,16 +42,16 @@
     "svg": "HellpodSpaceOptimization.svg"
   },
   {
-    "displayName": "Increased Reinforcement Budget",
-    "warbond": "helldiversMobilize",
-    "id": "increasedreinforcementbudget",
-    "svg": "IncreasedReinforcementBudget.svg"
-  },
-  {
     "displayName": "Localization Confusion",
     "warbond": "cuttingEdge",
     "id": "localizationconfusion",
     "svg": "LocalizationConfusion.svg"
+  },
+  {
+    "displayName": "Expert Extraction Pilot",
+    "warbond": "democraticDetonation",
+    "id": "expertextractionpilot",
+    "svg": "FastExtraction.svg"
   },
   {
     "displayName": "Motivational Shocks",
@@ -66,16 +60,16 @@
     "svg": "SlowStunResistance.svg"
   },
   {
-    "displayName": "Muscle Enhancement",
-    "warbond": "helldiversMobilize",
-    "id": "muscleenhancement",
-    "svg": "MuscleEnhancement.svg"
+    "displayName": "Experimental Infusion",
+    "warbond": "viperCommandos",
+    "id": "experimentalinfusion",
+    "svg": "CombatDrugs.svg"
   },
   {
-    "displayName": "Sample Extricator",
-    "warbond": "borderlineJustice",
-    "id": "sampleextricator",
-    "svg": "BigEnemiesDropSamples.svg"
+    "displayName": "Firebomb Hellpods",
+    "warbond": "freedomsFlame",
+    "id": "firebombhellpods",
+    "svg": "FieryDrop.svg"
   },
   {
     "displayName": "Sample Scanner",
@@ -84,10 +78,22 @@
     "svg": "DoubleSampleChance.svg"
   },
   {
-    "displayName": "Stamina Enhancement",
-    "warbond": "helldiversMobilize",
-    "id": "staminaenhancement",
-    "svg": "Stamina.svg"
+    "displayName": "Dead Sprint",
+    "warbond": "truthEnforcers",
+    "id": "deadsprint",
+    "svg": "DeathMarch.svg"
+  },
+  {
+    "displayName": "Armed Resupply Pods",
+    "warbond": "urbanLegends",
+    "id": "armedresupplypods",
+    "svg": "DefensiveAmmoPod.svg"
+  },
+  {
+    "displayName": "Sample Extricator",
+    "warbond": "borderlineJustice",
+    "id": "sampleextricator",
+    "svg": "BigEnemiesDropSamples.svg"
   },
   {
     "displayName": "Stun Pods",
@@ -96,16 +102,16 @@
     "svg": "ShockPods.svg"
   },
   {
-    "displayName": "UAV Recon",
-    "warbond": "helldiversMobilize",
-    "id": "uavrecon",
-    "svg": "UAVRecon.svg"
+    "displayName": "Concealed Insertion",
+    "warbond": "redactedRegiment",
+    "id": "concealedinsertion",
+    "svg": "SmokePods.svg"
   },
   {
-    "displayName": "Vitality Enhancement",
-    "warbond": "helldiversMobilize",
-    "id": "vitalityenhancement",
-    "svg": "Vitality.svg"
+    "displayName": "Integrated Extinguishers",
+    "warbond": "freedomsFlame",
+    "id": "integratedextinguishers",
+    "svg": "FireExtinguish.svg"
   },
   {
     "displayName": "Surplus EAT Allocation",
@@ -114,9 +120,21 @@
     "svg": "FreeEAT.svg"
   },
   {
-    "displayName": "Integrated Extinguishers",
-    "warbond": "freedomsFlame",
-    "id": "integratedextinguishers",
-    "svg": "FireExtinguish.svg"
+    "displayName": "FRV Support: Supply",
+    "warbond": "helldrivers",
+    "id": "frvsupportsupply",
+    "svg": "FreeSupplyFRV.svg"
+  },
+  {
+    "displayName": "FRV Support: Gunner",
+    "warbond": "helldrivers",
+    "id": "frvsupportgunner",
+    "svg": "FreeGunnerFRV.svg"
+  },
+  {
+    "displayName": "FRV Support: Incenerator",
+    "warbond": "helldrivers",
+    "id": "frvsupportincenerator",
+    "svg": "FreeInceneratorFRV.svg"
   }
 ]

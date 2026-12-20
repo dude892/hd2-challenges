@@ -438,5 +438,21 @@
     "id": "r40sightliner",
     "imageURL": "r40sightliner.webp",
     "antitank": true
+  },
+  {
+    "displayName": "CE-96 Lasgun",
+    "tags": ["Heat", "HeavyArmorPenetrating"],
+    "warbond": "desertLegionnaires",
+    "id": "ce96lasgun",
+    "imageURL": "ce96lasgun.webp",
+    "antitank": false
+  },
+  {
+    "displayName": "LAS-22 Shear",
+    "tags": ["Beam", "Heat"],
+    "warbond": "helldrivers",
+    "id": "las22shear",
+    "imageURL": "las22shear.webp",
+    "antitank": false
   }
 ]

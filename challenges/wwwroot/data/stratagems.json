@@ -160,6 +160,14 @@
     "antitank": false
   },
   {
+    "displayName": "BOM-30 Stone Burner",
+    "tags": ["Explosive", "Anti-Tank", "Utility Item", "Remote Detontated", "Two-Handed Carry"],
+    "warbond": "desertLegionnaires",
+    "id": "bom30stoneburner",
+    "svg": "CarryableBombSting.svg",
+    "antitank": false
+  },
+  {
     "displayName": "Defoliation Tool",
     "tags": ["Weapon", "Melee"],
     "warbond": "pythonCommandos",
@@ -222,6 +230,14 @@
     "id": "speargun",
     "svg": "HarpoonGun.svg",
     "antitank": false
+  },
+  {
+    "displayName": "DI-2 Shield Piercer",
+    "tags": ["Weapon", "Anti-Tank", "Guided", "Anti-Shield"],
+    "warbond": "desertLegionnaires",
+    "id": "di2shieldpiercer",
+    "svg": "DI2ShieldPiercer.svg",
+    "antitank": true
   },
   {
     "displayName": "Anti-Material Rifle",
