@@ -77,6 +77,55 @@ public sealed class RedemptionRunSetupTests(WarpathWebAppFixture webApp) : Redem
     }
 
     [Fact]
+    public async Task RunSettingsAllowsAddingWarbond()
+    {
+        await OpenSetupAsync();
+        Warbond warbond = Catalog.GetAllWarbonds().First(candidate => !candidate.AlwaysEnabled);
+        ILocator setupCard = Page.GetByRole(AriaRole.Button, new() { Name = $"Warbond: {warbond.DisplayName}", Exact = true });
+        await setupCard.ClickAsync();
+        await BeginRunButton.ClickAsync();
+        await Modals.RunSettings.OpenAsync();
+        ILocator availableCard = Modals.RunSettings.Dialog.GetByRole(
+            AriaRole.Button, new() { Name = $"Warbond: {warbond.DisplayName}", Exact = true });
+
+        await availableCard.ClickAsync();
+
+        ILocator saveSettingsButton = Modals.RunSettings.Dialog.GetByRole(
+            AriaRole.Button, new() { Name = "Save Settings", Exact = true });
+        await Expect(saveSettingsButton).ToBeEnabledAsync();
+        await saveSettingsButton.ClickAsync();
+
+        ILocator selectedCard = Modals.RunSettings.Dialog.Locator(".warbond-card-selected")
+            .Filter(new() { HasText = warbond.DisplayName });
+        await Expect(Modals.RunSettings.Dialog).ToBeHiddenAsync();
+        await Page.ReloadAsync();
+        await Modals.RunSettings.OpenAsync();
+        await Expect(selectedCard).ToBeVisibleAsync();
+    }
+
+    [Fact]
+    public async Task RunSettingsAllowsUncheckingUncommittedWarbond()
+    {
+        await OpenSetupAsync();
+        Warbond warbond = Catalog.GetAllWarbonds().First(candidate => !candidate.AlwaysEnabled);
+        await Page.GetByRole(AriaRole.Button, new() { Name = $"Warbond: {warbond.DisplayName}", Exact = true }).ClickAsync();
+        await BeginRunButton.ClickAsync();
+        await Modals.RunSettings.OpenAsync();
+
+        ILocator availableCard = Modals.RunSettings.Dialog.GetByRole(
+            AriaRole.Button, new() { Name = $"Warbond: {warbond.DisplayName}", Exact = true });
+        ILocator saveSettingsButton = Modals.RunSettings.Dialog.GetByRole(
+            AriaRole.Button, new() { Name = "Save Settings", Exact = true });
+        await availableCard.ClickAsync();
+        await Expect(saveSettingsButton).ToBeEnabledAsync();
+
+        await availableCard.ClickAsync();
+
+        await Expect(saveSettingsButton).ToBeDisabledAsync();
+        await Expect(availableCard).ToHaveAttributeAsync("aria-pressed", "false");
+    }
+
+    [Fact]
     public async Task StartingNewRunReturnsToTheSetupScreen()
     {
         await StartRunAsync();

@@ -58,7 +58,7 @@ public sealed class RedemptionState
 
     public bool SetWarbondSelected(Warbond warbond, bool isSelected)
     {
-        if (warbond.AlwaysEnabled)
+        if (RunCompleted || warbond.AlwaysEnabled)
         {
             return false;
         }
@@ -69,7 +69,13 @@ public sealed class RedemptionState
 
         if (changed)
         {
+            ItemSet previousStarterItems = StarterItems;
             StarterItems = _resolveStarterItems(Difficulty, _selectedWarbonds);
+
+            if (RunStarted && isSelected)
+            {
+                AcquiredItems.AddItems(StarterItems.Clone().RemoveItems(previousStarterItems));
+            }
         }
 
         return changed;

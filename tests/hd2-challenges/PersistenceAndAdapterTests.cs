@@ -267,6 +267,24 @@ public sealed class PersistenceAndAdapterTests
         }
 
         [Fact]
+        public async Task RedemptionSaveLibraryPersistsWarbondAddedDuringRun()
+        {
+            using RedemptionSaveTestContext context = await RedemptionSaveTestContext.CreateAsync();
+            RedemptionState state = await context.SaveLibrary.LoadAsync();
+            Warbond warbond = context.Catalog.Catalog.GetAllWarbonds().First(candidate => !candidate.AlwaysEnabled);
+            state.SetWarbondSelected(warbond, false);
+            await context.SaveLibrary.BeginRun(state);
+            state.SetWarbondSelected(warbond, true);
+            await context.SaveLibrary.PersistAsync(state);
+            RedemptionSaveLibraryService reloadedService = new(
+                context.GenericSaveLibrary, context.Catalog.RedemptionCatalog, context.Catalog.Catalog);
+
+            RedemptionState reloaded = await reloadedService.LoadAsync();
+
+            Assert.Contains(warbond, reloaded.SelectedWarbonds);
+        }
+
+        [Fact]
         public async Task InvalidRedemptionImportDoesNotChangeTheLibrary()
         {
             using RedemptionSaveTestContext context = await RedemptionSaveTestContext.CreateAsync();
