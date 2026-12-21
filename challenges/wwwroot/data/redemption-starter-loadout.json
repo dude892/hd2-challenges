@@ -9,14 +9,7 @@
     "shieldgeneratorrelay"
   ],
   "primaries": ["r2124constitution"],
-  "secondaries": [
-    "cqc19stunlance",
-    "cqc30stunbaton",
-    "cqc5combathatchet",
-    "cqc2saber",
-    "cqc42machete",
-    "cqc73entrenchmenttool"
-  ],
+  "secondaries": [],
   "throwables": [
     "g3smokegrenade",
     "k2throwingknife",
