@@ -129,6 +129,20 @@ public sealed class RedemptionFlowTests
     }
 
     [Fact]
+    public async Task StarterLoadoutIncludesAllMeleeSecondaries()
+    {
+        using CatalogTestContext context = await CatalogTestContext.CreateAsync();
+        GameItem[] meleeSecondaries = context.Catalog.GetAllItems().Secondaries
+            .Where(item => item.Tags.Contains("Melee"))
+            .ToArray();
+        RedemptionState state = context.RedemptionCatalog.CreateRedemptionSetupState(
+            context.RedemptionCatalog.GetDifficulty("normal"), context.Catalog.GetAllWarbonds());
+
+        Assert.NotEmpty(meleeSecondaries);
+        Assert.All(meleeSecondaries, item => Assert.Contains(item, state.StarterItems.Secondaries));
+    }
+
+    [Fact]
     public async Task SetupResolvesSuperDifficultyLoadoutOverrides()
     {
         using CatalogTestContext context = await CatalogTestContext.CreateAsync();

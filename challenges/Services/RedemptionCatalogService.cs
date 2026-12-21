@@ -22,7 +22,9 @@ public sealed class RedemptionCatalogService(HttpClient httpClient, CatalogServi
 
         var starterLoadoutDefinition = await httpClient.GetFromJsonAsync<RedemptionStarterLoadoutDefinition>("data/redemption-starter-loadout.json")
             ?? throw new InvalidOperationException("Required catalog data 'data/redemption-starter-loadout.json' deserialized to null.");
+
         StarterLoadout = Catalog.GetItemSet(starterLoadoutDefinition.GetItemNames());
+        StarterLoadout.AddItems(new ItemSet(Catalog.GetAllItems().Secondaries.Where(item => item.Tags.Contains("Melee"))));
 
         var difficultyDefinitions = await httpClient.GetFromJsonAsync<List<RedemptionDifficultyDefinition>>("data/redemption-difficulties.json")
             ?? throw new InvalidOperationException("Required catalog data 'data/redemption-difficulties.json' deserialized to null.");
