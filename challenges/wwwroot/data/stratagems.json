@@ -564,7 +564,7 @@
     "tags": ["Vehicle", "Movement"],
     "warbond": "none",
     "id": "supplyfrv",
-    "svg": "DropoffFrv.svg",
+    "svg": "DropoffFrvSupply.svg",
     "antitank": false
   },
   {
