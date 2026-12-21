@@ -206,5 +206,13 @@
     "id": "p44mist",
     "imageURL": "p44mist.webp",
     "antitank": false
+  },
+  {
+    "displayName": "CQC-63 Crysknife",
+    "tags": ["Melee", "One-Handed", "Caustic", "MediumArmorPenetrating"],
+    "warbond": "desertLegionnaires",
+    "id": "cqc63crysknife",
+    "imageURL": "cqc63crysknife.webp",
+    "antitank": false
   }
 ]

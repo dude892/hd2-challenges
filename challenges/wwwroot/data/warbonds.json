@@ -115,5 +115,13 @@
   {
     "displayName": "Scope of Authority",
     "id": "scopeOfAuthority"
+  },
+  {
+    "displayName": "Helldrivers",
+    "id": "helldrivers"
+  },
+  {
+    "displayName": "Desert Legionnaires",
+    "id": "desertLegionnaires"
   }
 ]

@@ -8,6 +8,16 @@ namespace Hd2Xaml2Svg
 {
     public static class XamlToSvgConverter
     {
+        private sealed record ExtractionColorCorrection(
+            string AttributeName,
+            string IncorrectValue,
+            string CorrectValue);
+
+        private static readonly ExtractionColorCorrection[] ExtractionCorrections =
+        [
+            new("Fill", "#FF081901", "#FF364230")
+        ];
+
         public static int Run(string[] args)
         {
             if (args.Length != 2)
@@ -79,6 +89,17 @@ namespace Hd2Xaml2Svg
                     continue;
                 }
 
+                if (IsPlaceholderCanvas(canvas))
+                {
+                    if (File.Exists(svgPath))
+                        File.Delete(svgPath);
+
+                    Console.WriteLine($"[SKIP] {xamlPath}::{templateKey}: placeholder icon");
+                    continue;
+                }
+
+                ApplyExtractionCorrections(canvas);
+
                 double width = GetDoubleAttribute(canvas, "Width", 256);
                 double height = GetDoubleAttribute(canvas, "Height", 256);
 
@@ -101,8 +122,66 @@ namespace Hd2Xaml2Svg
             }
         }
 
+        private static void ApplyExtractionCorrections(XElement canvas)
+        {
+            foreach (XElement element in canvas.DescendantsAndSelf())
+            {
+                foreach (ExtractionColorCorrection correction in ExtractionCorrections)
+                {
+                    XAttribute attribute = element.Attribute(correction.AttributeName);
+                    if (attribute != null &&
+                        string.Equals(attribute.Value, correction.IncorrectValue, StringComparison.OrdinalIgnoreCase))
+                    {
+                        attribute.Value = correction.CorrectValue;
+                    }
+                }
+            }
+        }
+
+        private static bool IsPlaceholderCanvas(XElement canvas)
+        {
+            if (canvas.Attributes().Count() != 2 ||
+                (string)canvas.Attribute("Width") != "256" ||
+                (string)canvas.Attribute("Height") != "256")
+                return false;
+
+            var paths = canvas.Elements().ToArray();
+            if (paths.Length != 4)
+                return false;
+
+            var squares = new[]
+            {
+                (Data: "F1M0,0h128v128h-128z", Fill: "#FFFF00FF", Left: "0", Top: "0"),
+                (Data: "F1M128,0h128v128h-128z", Fill: "#FF000000", Left: "128", Top: "0"),
+                (Data: "F1M0,128h128v128h-128z", Fill: "#FF000000", Left: "0", Top: "128"),
+                (Data: "F1M128,128h128v128h-128z", Fill: "#FFFF00FF", Left: "128", Top: "128")
+            };
+
+            return squares.All(square => paths.Any(path =>
+                path.Name.LocalName == "Path" && !path.HasElements && path.Attributes().Count() == 7 &&
+                (string)path.Attribute("Data") == square.Data &&
+                string.Equals((string)path.Attribute("Fill"), square.Fill, StringComparison.OrdinalIgnoreCase) &&
+                string.Equals((string)path.Attribute("Stretch"), "Fill", StringComparison.OrdinalIgnoreCase) &&
+                (string)path.Attribute("Width") == "128" && (string)path.Attribute("Height") == "128" &&
+                (string)path.Attribute("Canvas.Left") == square.Left && (string)path.Attribute("Canvas.Top") == square.Top));
+        }
+
         private static string SlugifyKey(string key)
         {
+            const string iconPrefix = "DataTemplate.Icon.";
+            if (key.StartsWith(iconPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                int separator = key.LastIndexOf('.');
+                string iconName = key.Substring(separator + 1);
+                if (key.StartsWith(iconPrefix + "DifficultyType.", StringComparison.OrdinalIgnoreCase) &&
+                    iconName.StartsWith("Difficulty", StringComparison.OrdinalIgnoreCase))
+                {
+                    return iconName.Substring("Difficulty".Length);
+                }
+
+                return iconName;
+            }
+
             string s = key;
             foreach (var prefix in new[] { "Booster", "Passive", "Stratagem", "Difficulty" })
             {
@@ -123,7 +202,7 @@ namespace Hd2Xaml2Svg
             var svg = new XElement(XName.Get("svg", nsSvg),
                 new XAttribute("width", width.ToString(CultureInfo.InvariantCulture)),
                 new XAttribute("height", height.ToString(CultureInfo.InvariantCulture)),
-                new XAttribute("viewBox", $"0 0 {width} {height}")
+                new XAttribute("viewBox", $"0 0 {FormatNumber(width)} {FormatNumber(height)}")
             );
 
             foreach (var child in canvas.Elements())
