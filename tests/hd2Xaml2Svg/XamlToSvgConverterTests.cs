@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using System.Text.Json;
 using System.Xml.Linq;
@@ -186,6 +187,33 @@ public sealed class XamlToSvgConverterTests
         Assert.Equal("0,0 1,1 2,0", root.Element(svg + "polygon")?.Attribute("points")?.Value);
         Assert.Equal("M 0,0 L 10,10", root.Element(svg + "path")?.Attribute("d")?.Value);
         Assert.Equal("nonzero", root.Element(svg + "path")?.Attribute("fill-rule")?.Value);
+    }
+
+    [Theory]
+    [InlineData("en-US")]
+    [InlineData("de-DE")]
+    public void FormatsFractionalCanvasDimensionsInvariantly(string cultureName)
+    {
+        using TemporaryDirectory directory = new();
+        string inputPath = WriteCanvasInput(directory, """
+            <Canvas Width="49.7715" Height="35.1623"><Rectangle Width="1" Height="1" /></Canvas>
+            """);
+        CultureInfo originalCulture = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(cultureName);
+
+            XamlToSvgConverter.ProcessXamlFile(inputPath, directory.Path);
+
+            XElement root = XDocument.Load(Path.Combine(directory.Path, "passive", "Sample.svg")).Root!;
+            Assert.Equal("49.7715", root.Attribute("width")?.Value);
+            Assert.Equal("35.1623", root.Attribute("height")?.Value);
+            Assert.Equal("0 0 49.7715 35.1623", root.Attribute("viewBox")?.Value);
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = originalCulture;
+        }
     }
 
     [Fact]

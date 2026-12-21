@@ -202,7 +202,7 @@ namespace Hd2Xaml2Svg
             var svg = new XElement(XName.Get("svg", nsSvg),
                 new XAttribute("width", width.ToString(CultureInfo.InvariantCulture)),
                 new XAttribute("height", height.ToString(CultureInfo.InvariantCulture)),
-                new XAttribute("viewBox", $"0 0 {width} {height}")
+                new XAttribute("viewBox", $"0 0 {FormatNumber(width)} {FormatNumber(height)}")
             );
 
             foreach (var child in canvas.Elements())
